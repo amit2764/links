@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Useful kitchen and home finds, selected for everyday use.">
+  <title>Useful Finds | The Little Upgrade</title>
+  <style>
+    :root{--paper:#f8f5ef;--ink:#242220;--muted:#69645e;--line:#e5dfd5;--accent:#ed6749;--accent2:#f1ba4e;--leaf:#566d54;--white:#fffdf9}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(100% - 36px,760px);margin:0 auto;padding:34px 0 60px}
+    header{padding:10px 0 30px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);font-weight:750}
+    h1{font-size:clamp(36px,9vw,60px);line-height:.99;letter-spacing:-.055em;margin:15px 0 14px;max-width:640px}
+    .intro{font-size:17px;color:var(--muted);max-width:570px;margin:0}.topline{display:flex;align-items:center;justify-content:space-between;gap:14px}.mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent2);font-size:21px;font-weight:900;letter-spacing:-.08em}
+    .shelf{padding-top:27px}.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}.shelf-head h2{font-size:19px;letter-spacing:-.02em;margin:0}.shelf-head span{font-size:12px;color:var(--muted)}
+    .items{display:grid;gap:12px}.item{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:17px;display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:start}
+    .item-index{width:40px;height:40px;border-radius:12px;background:#f4e6dc;display:grid;place-items:center;color:#9b482f;font-weight:800}
+    .item h3{font-size:17px;line-height:1.25;margin:1px 0 5px;letter-spacing:-.02em}.item p{font-size:14px;line-height:1.45;margin:0;color:var(--muted)}.tag{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--leaf);background:#e9eee4;padding:4px 8px;border-radius:999px}
+    .price{font-weight:800;font-size:15px;white-space:nowrap;color:#9b482f}.go{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:white;text-decoration:none;font-size:13px;font-weight:750;white-space:nowrap}.go[aria-disabled="true"]{background:#e8e3da;color:#7a746d;pointer-events:none}
+    .note{margin:17px 2px 0;padding:14px 16px;border-left:3px solid var(--accent2);background:#fff9ed;border-radius:0 12px 12px 0;color:#615b52;font-size:13px}
+    footer{border-top:1px solid var(--line);margin-top:35px;padding-top:17px;color:var(--muted);font-size:12px}footer p{margin:7px 0}footer strong{color:var(--ink)}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,760px);padding-top:22px}.item{grid-template-columns:36px 1fr;gap:11px;padding:14px}.item-index{width:36px;height:36px}.item .price{grid-column:2;grid-row:1;justify-self:start;margin-top:3px}.item-body{grid-column:2}.go{grid-column:2;justify-self:start;margin-top:10px}.shelf-head span{font-size:11px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="topline"><span class="eyebrow">The Little Upgrade · useful finds</span><span class="mark" aria-hidden="true">LU</span></div>
+    <h1>Small things.<br>Better everyday.</h1>
+    <p class="intro">A short list of kitchen and home finds worth a closer look. Current check: BigBasket showed ₹1,499 for the Pigeon chopper on 12 Dec 2026. Price and availability can change by location, so verify on the retailer page before buying.</p>
+  </header>
+  <section class="shelf" aria-labelledby="shelf-title">
+    <div class="shelf-head"><h2 id="shelf-title">The current shelf</h2><span>New finds added as they’re checked</span></div>
+    <div class="items" id="items" aria-live="polite"></div>
+    <p class="note">A few picks are being checked. The slots below are ready for product details and tracked links.</p>
+  </section>
+  <footer>
+    <p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Some links may be affiliate links. If you buy through them, the page may earn a commission at no extra cost to you. Product links are being added after the owner supplies the approved tracked URLs.</p>
+    <p>Selected by The Little Upgrade. Verify current price, availability and product details on the retailer’s page.</p>
+  </footer>
+</main>
+<script>
+// Add one object per item. Keep url blank until the owner's tracked affiliate URL is supplied.
+const products = [
+  {name:"Pigeon Ultra Fast Electric Chopper", note:"300W motor, twin blades and a 600ml bowl. Check the retailer page for the latest details.", price:"₹1,499 · BigBasket", tag:"Kitchen", url:""},
+  {name:"More finds soon", note:"More useful kitchen and home picks are being checked.", price:"Coming soon", tag:"New", url:""}
+];
+const items = document.querySelector('#items');
+items.innerHTML = products.map((p,i)=>`<article class="item"><div class="item-index">${String(i+1).padStart(2,'0')}</div><div class="item-body"><h3>${p.name}</h3><p>${p.note}</p><span class="tag">${p.tag}</span></div><div class="price">${p.price}</div><a class="go" href="${p.url || '#'}" ${p.url ? '' : 'aria-disabled="true" tabindex="-1"'}>${p.url ? 'See the find ↗' : 'Link coming soon'}</a></article>`).join('');
+</script>
+</body>
+</html>
